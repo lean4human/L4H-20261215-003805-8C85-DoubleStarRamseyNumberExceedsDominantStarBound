@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许只使用一种或两种颜色。n=1 时没有无向边，任意对角颜色仍表示同一个空边染色。",
+      "clause": "three-colour-edges",
+      "conclusion": "扩张与限制保留所有边测试。星图筛选 y≠x，双星边的两端由单射保持不同，故存在或全称量化下的对角取值均无影响。",
+      "definitions": "在完全图的不同顶点 x、y 上读取无向边 {x,y} 的颜色。对称性使两个读取方向等同，三枚 Fin 3 元素对应三种可用色。",
+      "dependencies": "Fin n、Fin 3 和记录对称性的子类型。",
+      "hypotheses": "完全图的边恰为不同顶点的无序对。任何普通边染色都可用任意对角取值扩张成对称函数，限制该函数到不同顶点则恢复原染色。",
+      "nonvacuity": "对任何 n，常值零函数都是 Coloring n。十三顶点循环染色还给出使用全部三色的实例。",
+      "quantifiers": "对于每个相关阶数 n，Coloring n 遍历所有取值于 Fin 3 的对称二元函数。对具体颜色是否使用没有额外量词。",
+      "scope_and_credit": "逐字证据为 README 第 5 行和 Target 第 4 行。原文第 1 页引言及定义 1.1 给出配色约定。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰好 b+1 个合格邻点时整集合给出叶子。若 n<b+2，则各中心的邻点数上限不足。",
+      "clause": "star-leaves",
+      "conclusion": "有至少 b+1 个合格邻点时选其中 b+1 个，即得避开 c 的星图。反向，任一这种副本的 b+1 个不同叶点均属于筛选集。这正是引理 2.1 的度数条件。",
+      "definitions": "筛选所得集合是所有异于中心且中心边颜色异于 c 的顶点。其大小为 n−1−d_c(x)，其中 d_c(x) 为中心的 c 色度。",
+      "dependencies": "Finset.univ、Finset.filter、有限集合基数及中心的色度计数。",
+      "hypotheses": "目标星图有 b+1 个互异叶子。它的树边全与 x 相接，叶间边的颜色无关。",
+      "nonvacuity": "例如在 K₁₄ 取常值零染色和另一遗漏色，任一中心有十三个合格邻点，足以选出九叶星。",
+      "quantifiers": "对一个指定染色，存在中心 x 和一个共同遗漏的颜色 c。叶数条件在该对 x、c 固定后计算。",
+      "scope_and_credit": "逐字证据为 README 第 17 行、Target 第 6 至 7 行。论文作者的引理 2.1 给出等价条件及上界。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/html/2612.18292v1#S2.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=b 时两个同样大小的叶组仍由不交和区分。宿主阶 n 等于树阶时任一单射覆盖全部宿主顶点。",
+      "clause": "double-star-vertices",
+      "conclusion": "树阶为 2+a+b。较大中心及其 b 个叶点和另一中心组成 b+1 叶星，且沿用相同遗漏色。因此双星阈值至少为星图阈值，同时至少为树阶。",
+      "definitions": "左支 Bool 的 false 和 true 是两中心。右支的两个互不相交的分量是各自的叶组。第 11 至 13 行分别检查中心边、第一组的叶边、第二组的叶边。",
+      "dependencies": "Bool、Fin、Sum 的有限基数与构造子互异性，另用嵌入的单射性。",
+      "hypotheses": "a、b 满足 1≤a≤b。任何嵌入的单射性均保持两个中心和所有叶点两两不同。",
+      "nonvacuity": "取 a=4、b=8，顶点类型恰有十四个元素，两个中心的树内度数分别为五和九。",
+      "quantifiers": "每对外层给定的 a、b 决定一个树顶点类型。两个叶组分别以 Fin a、Fin b 编号。",
+      "scope_and_credit": "逐字证据为 README 第 17 行、Target 第 8 行，边部分在 Target 第 11 至 13 行。论文第 1 页给出双星及两条下界。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/html/2612.18292v1#S1.p4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "副本全为一种颜色时可有两种遗漏色，存在量词允许任取其一。某条额外宿主边取 c 色时仍可保留该副本。",
+      "clause": "colour-avoiding-copy",
+      "conclusion": "原文避色副本的单射和一个实际遗漏色满足第 10 至 13 行。反向，每个满足这些行的嵌入及颜色给出一个原文意义的普通避色副本。",
+      "definitions": "↪ 表示单射函数。三组颜色条件覆盖中心边以及两侧所有叶边，故 f 的树边像全落在 c 色边的补图中。",
+      "dependencies": "Function.Embedding、Fin 3、对称颜色函数、两个有限叶组上的全称量词。",
+      "hypotheses": "宿主是完全图，因此不同的像点之间总有边。README 第 17 行的普通副本只限制原树边，其他宿主边无需满足避色条件。",
+      "nonvacuity": "宿主为常值零染色且 n≥a+b+2 时，任选单射和任一异于零的 c，即得到这样的副本。",
+      "quantifiers": "存在一个颜色 c 与一个顶点嵌入 f。两个叶组中每个指标都在这一对 c、f 固定后检验。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 10 至 11 行。其余叶边见 Target 第 12 至 13 行，普通副本约定见 README 第 17 行。共同遗漏一色沿用论文定义 1.1。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=1 仍在量词域内，由论文定理 3.1 排除严格超额。n=m 与 b=2a 都是允许的边界。",
+      "clause": "existential-parameters",
+      "conclusion": "加入 n 和显式 m≤n 保持可取的 a、b。存在见证足以使问题 1.2 在所问分支中获得反例。引理 2.1 的 S≤b+2+⌊b/2⌋ 结合 m≤S 推出 a≤⌊b/2⌋，即 b≥2a。",
+      "definitions": "整数 1≤a≤b 唯一对应同值的自然数。n 是有限比较宿主的阶数，m=a+b+2 是双星阶数。",
+      "dependencies": "自然数嵌入非负整数、离散次序及 Ramsey 阈值单调性。",
+      "hypotheses": "原文的星图阈值 S 至少为 m。若严格超额发生，取 n=S 就满足 m≤n。反向，坏星图与星图强制分句也已经推出 m≤S≤n。",
+      "nonvacuity": "实施件第 66 行取 a=4、b=8、n=14，同时达到 n=m 和 b=2a，后续实现全部染色条件。",
+      "quantifiers": "最外层存在 a、b、n，三个染色分句共享它们。原文在三色的固定前提下询问是否存在一对合格的 a、b。",
+      "scope_and_credit": "逐字证据为 README 第 7 行、Target 第 14 至 15 行。参数顺序来自问题 1.2，三色条件与必要参数界来自第 9.2 题末句第二分支。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S=m 时，坏染色仍恰可出现在 m−1 阶。若 S=m−1，则该阶的每种染色都有所需星图，因而该分句为假。",
+      "clause": "dominant-star-threshold",
+      "conclusion": "坏星图染色推出 S>m−1，否则限制到 S 个顶点得到矛盾。反向由 S≥m 得 m−1<S，故所需坏染色存在。实施件的 K₁₃ 染色按模十三差分，以 ±1、±2 为第一色，以 ±3、±4 为第二色，以其余非零差为第三色。每色每点度数四，最多八条边可避开任一色，因而没有避色九叶星。",
+      "definitions": "记 S 为最小的星图强制阶。坏染色表示没有一对中心和遗漏色可产生 b+1 个合格邻点。",
+      "dependencies": "染色限制、阈值的最小性及自然数上 S>m−1 与 S≥m 的等价。",
+      "hypotheses": "强制性从小阶数传至大阶数，因为任取足够多的顶点就可限制染色。若 m−1<S，则 m−1 阶未达到强制性，因而存在坏染色。",
+      "nonvacuity": "a=4、b=8 时 m−1=13。三个四元差分组在取负下封闭，独立核验的三十九项逐点逐色度数均为四。",
+      "quantifiers": "固定 a、b 后，只需在 m−1=a+b+1 阶有一种坏星图染色。该染色独立于 n 阶的两条染色条件。",
+      "scope_and_credit": "逐字证据为 README 第 7 行、Target 第 16 行。阈值假设来自作者第 9.2 题。循环染色在随附 Solution.lean 第 7 至 11、67 至 71 行。 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S=n 时全称条件成立。某色恰有四条边时，排除该色后正好有九个邻点，仍能取九叶星。",
+      "clause": "star-forcing-at-n",
+      "conclusion": "在见证 n=14 处，固定任意中心。三色色度之和为十三，必有一色的度数至多四，否则和至少十五。避开该色留下至少九个邻点。结合十三阶坏染色，S 恰为十四。",
+      "definitions": "全称分句是星图在 n 阶的强制性，等价于 S≤n。",
+      "dependencies": "定义 1.1、单调性、色度分割与抽屉原理。实施件第 13 至 62 行用有限集合分割及计数矛盾。",
+      "hypotheses": "给定 n 阶任意染色。若 S≤n，可取 S 个顶点并限制染色以产生同一个星图副本。反向由 S 的最小性给出 S≤n。",
+      "nonvacuity": "n=14 上包括只用同一色的染色，也包括固定的坏双星染色。该度数论证统一覆盖它们。",
+      "quantifiers": "对于每一种 n 阶染色，都存在该染色自己的中心和共同遗漏色。中心及颜色可随染色变化。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 17 行。度数原理见作者的引理 2.1，随附 Solution.lean 第 72 至 73 行将星图强制定理用于任意染色。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "严格性在 n=S 时仍由 D>n 保证。此见证的零余量确保共同邻点必须用作叶子。一般 n>m 的阈值等价只使用单调性。",
+      "clause": "strict-double-star-gap",
+      "conclusion": "由此得到冻结严格不等式和有限染色命题的双向等价。在见证 n=14=m 处，任一 D(4,8) 嵌入是满射。固定所选遗漏色 c 和两个中心。上游着色表给出 c 色中心边或一个同时以 c 色接两中心的不同顶点。前者直接违背中心边条件。后者因满射必为某一侧叶点，并违背该侧的叶边条件。这对应论文引理 2.2 在零余量下的共同邻点阻碍。因此双星阈值至少为十五，严格超过十四的星图阈值。",
+      "definitions": "坏双星染色等价于 n 小于双星阈值。两种 Ramsey 阈值均存在，可用有限多色 Ramsey 定理的单色完全子图作为一个足够大阶数的强制见证。",
+      "dependencies": "染色限制、阈值最小性、有限 Ramsey 定理、有限等势下单射即满射、固定 SixLeafWitness.exists_six_witness。 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L373",
+      "hypotheses": "令 m=a+b+2，S 和 D 分别为星图与双星阈值。若 Target 成立，三条染色条件给出 m≤S≤n<D。若题面成立，即 m≤S<D，则取 n=S。坏星图由 m−1<S 得到，星图强制性由 n=S 得到，坏双星由 n<D 得到。",
+      "nonvacuity": "固定表的 273 个逐色无序中心对均满足两步条件，其中 182 项通过共同邻点满足。",
+      "quantifiers": "存在一个 n 阶染色，使每一种候选遗漏色和每一个双星嵌入都无法同时满足三组避色边条件。星图全称分句在同一个 n 阶成立。",
+      "scope_and_credit": "逐字证据为 README 第 8 行、Target 第 18 行。Khamseh 和 Safareh 提出原问并给出嵌入判据。Trureturing 的证明提供十四顶点两步着色表，随附 Solution.lean 第 74 至 109 行将此性质应用到四叶与八叶的双星。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.md#L63-L75",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "34a2bf84c39567059ceb82341f4de8117e5c38e20db6790d55f3c57f8855412a",
+  "repository": "lean4human/L4H-20261215-003805-8C85-DoubleStarRamseyNumberExceedsDominantStarBound",
+  "reviewer_operation": "site-review-SgVGELezQiYXr0fC75F_vdE_hnO5HZ3-7RSASK9A3cU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理登记与审核回执均为 HTTP 200。审核回执正文等于 review-context.json，登记正文确认永久题号 L4H-20261215-003805-8C85-DoubleStarRamseyNumberExceedsDominantStarBound 和修订 1。登记的 publicationUrl 与审核的论文及 Target 链接均指向源提交 a7ebd07387ed7af15557fc624d6e4b35ba6e360a。登记及其英文版的题名、命题、来源和定义与冻结 README 第 1、5 至 9、13、17 行逐字相符。登记和引文修订稿解码所得的 leanStatement 都与冻结 Target.lean 逐字节相同，含末尾换行。重算 Target SHA-256 为 cca183d5d0f4db3911f98b24ed94e4db341bc483cd7f6431cd3b8c2c2ce44dda。引文修订稿与生产原请求的结构差异恰是十五处 source 或 citation 文字。两语来源、归功、引用定位和目标均与冻结登记一致。登记另外补入结构化学科标签及两语学科名称。\n\n固定 PDF 的 SHA-256 与来源登记一致，为 0d8225ac703a2fed6bfd0d990149726d6652a9aff0efb32de5f435a4c658349c。第 1 页给出正式题名 On (t−1)-chromatic Ramsey number of double stars、作者 Amir Khamseh 和 Mohammad Hassan Safareh、arXiv 版本及 2026 年 12 月 11 日日期，并定义避色副本、Ramsey 阈值及两种树。固定 HTML 的第 9.2 题正文与交接的 original-problem.txt 一致，印刷及 PDF 页码均为 8。第 8 页末句第二分支固定三色并要求星图阈值至少为树阶。第 2 页问题 1.2 提供等式，引理 2.1 的上界给出必要条件 b≥2a，引理 2.2 的共同邻点条件解释零余量阻碍，定理 3.1 给出 a=1 的等式。由星图包含关系及阈值单调性，冻结题面与 Target 的有限宿主表达双向等价。每条证据对均按冻结 README 和 Target 的原文连续子串核对。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=8 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2\n\n论文作者拥有原问题、星图度数上界及单叶等式的归功。论文第 1 页把三色星图精确值归于 Chung、Chung 和 Liu。固定 Trureturing 提交 6d94a047e581fac2102281f0aa115e7f82abe055 提供 SixLeafWitness.exists_six_witness 中的十四顶点染色与逐色两步性质。核对了来源登记中八个固定文件的 SHA-256 和 Git blob。Blueprint 定理 1.5 将着色表标为仓库推导，Library 与 dossier 在论文归功之外将该染色和线性超额结果指向各自的声明。上游声明还含平衡 D(6,6) 的结论。随附 Solution.lean 第 64 至 109 行以本题的 D(4,8) 重新使用该声明中逐色两步的部分，并接上第 7 至 62 行的两条星图论证。Solution.lean 的 SHA-256 为 35f12931c98239f7cc5874fd93ffbec1eb1caaaa0837059dd1627ce40c4191b6，与两份固定实施件一致。对着色表独立核验了全部 273 个逐色无序中心对，91 项由中心边本身满足，余下 182 项找到异于两中心的共同邻点。对十三顶点的循环染色核验了全部 39 项逐点逐色度数。实施件的核对范围为静态接口、数学推导和这两份有限证书。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L381 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Blueprint/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.md#L63-L75 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Library/EdgeLabeling/khamsehsafareh2026doublestars.md#L55-L73 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Problems/khamseh-safareh-2026-problem-9-2-linear-excess.md\n\n实际接受的审核格式以冻结 remark3Item2 的 request.json、response.json、after.json、disclosure.json 核对。response 状态为 HTTP 200，after 状态为 submitted、修订 2，disclosure 的 outcome 为 accepted、httpStatus 为 200，披露的对象 ID 与 response 一致。以 UTF-8、键排序、紧凑 JSON 重算去掉 agentDisclosure 的请求正文和 response.body 的 SHA-256，分别为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2 与 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，均与披露记录相符。本件采用该回执的字段结构及 supported、matches 枚举值，reading 双语各含三个纯文字字段，审计逐项对应证据 ID。本题的复核结论适用于冻结修订 1 的原文、归功与命题对应关系。",
+  "source_digest": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f",
+  "target_id": "proposition"
+}
