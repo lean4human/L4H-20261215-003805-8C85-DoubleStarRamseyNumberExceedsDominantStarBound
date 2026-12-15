@@ -30,7 +30,7 @@ private def HasDoubleStar (a b : ℕ) {n : ℕ} (coloring : Coloring n) : Prop :
 private def Matches {n : ℕ} (χ : TopEdgeLabeling (Fin n) (Fin 3))
     (coloring : Coloring n) : Prop :=
   ∀ (x y : Fin n) (c : Fin 3), x ≠ y →
-    (χ.labelGraph c).Adj x y ↔ coloring.val x y = c
+    ((χ.labelGraph c).Adj x y ↔ coloring.val x y = c)
 
 private def toLabeling {n : ℕ} (coloring : Coloring n) : TopEdgeLabeling (Fin n) (Fin 3) :=
   EdgeLabeling.mk (fun x y _ => coloring.val x y) (fun x y _ => coloring.property y x)
@@ -54,7 +54,7 @@ private noncomputable def labelColor {n : ℕ} (χ : TopEdgeLabeling (Fin n) (Fi
 private theorem labelColor_eq {n : ℕ} (χ : TopEdgeLabeling (Fin n) (Fin 3))
     {x y : Fin n} (c : Fin 3) (hxy : x ≠ y) :
     (χ.labelGraph c).Adj x y ↔ labelColor χ x y = c := by
-  rw [labelColor, dif_pos hxy]
+  rw [labelColor, dite_eq_left hxy]
   have hchosen := Classical.choose_spec (edge_has_color χ hxy)
   constructor
   · intro hc
@@ -75,7 +75,8 @@ private noncomputable def fromLabeling {n : ℕ} (χ : TopEdgeLabeling (Fin n) (
     rfl
   · have h : (χ.labelGraph (labelColor χ y x)).Adj y x :=
       (labelColor_eq χ _ (Ne.symm hxy)).2 rfl
-    exact (labelColor_eq χ _ hxy).1 ((χ.labelGraph _).symm h)
+    exact (labelColor_eq χ _ hxy).1
+      (@Std.Symm.symm _ _ (χ.labelGraph (labelColor χ y x)).symm y x h)
 
 private theorem fromLabeling_matches {n : ℕ} (χ : TopEdgeLabeling (Fin n) (Fin 3)) :
     Matches χ (fromLabeling χ) :=
@@ -145,7 +146,7 @@ private theorem star_copy_iff (b : ℕ) {n : ℕ} {χ : TopEdgeLabeling (Fin n) 
     · cases u
       exact leaf_adj j
     · cases v
-      exact ((χ.labelGraph c)ᶜ).symm (leaf_adj i)
+      exact @Std.Symm.symm _ _ ((χ.labelGraph c)ᶜ).symm _ _ (leaf_adj i)
     · simp [SimpleGraph.starGraph] at huv
 
 private theorem forces_star_iff (b n : ℕ) :
@@ -190,11 +191,11 @@ private theorem doubleStar_copy_iff (a b : ℕ) {n : ℕ}
     all_goals
       first
       | exact centerAdj
-      | exact ((χ.labelGraph c)ᶜ).symm centerAdj
+      | exact @Std.Symm.symm _ _ ((χ.labelGraph c)ᶜ).symm _ _ centerAdj
       | exact leftAdj _
-      | exact ((χ.labelGraph c)ᶜ).symm (leftAdj _)
+      | exact @Std.Symm.symm _ _ ((χ.labelGraph c)ᶜ).symm _ _ (leftAdj _)
       | exact rightAdj _
-      | exact ((χ.labelGraph c)ᶜ).symm (rightAdj _)
+      | exact @Std.Symm.symm _ _ ((χ.labelGraph c)ᶜ).symm _ _ (rightAdj _)
       | simp [AffinePalette.doubleStar] at huv
 
 private theorem solve (a : ℕ) (ha : 4 ≤ a) : wishpool_target_prop := by
