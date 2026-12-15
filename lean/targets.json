@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cca183d5d0f4db3911f98b24ed94e4db341bc483cd7f6431cd3b8c2c2ce44dda",
-      "source": {
-        "revision": "a7ebd07387ed7af15557fc624d6e4b35ba6e360a",
-        "path": "README.md",
-        "sha256": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Section Nine, Problem Nine dot Two, second branch of the final sentence, page eight",
-        "prior_credit": "Khamseh and Safareh posed the question, bounded the star threshold in Lemma Two dot One, and proved equality for one leaf at the smaller centre in Theorem Three dot One. Trureturing supplied the fourteen-vertex colouring with the two-step property for each colour that is used to construct a counterexample for this branch."
-      },
       "reading": {
         "en": {
           "statement": "For a finite simple graph $G$, let $R_2^3(G)$ be the least $n$ such that every colouring of the edges of $K_n$ with three available colours contains a copy of $G$ whose edges omit at least one colour.\n\nDo there exist integers $1\\le a\\le b$ with $R_2^3(K_{1,b+1})\\ge a+b+2$ for which the equality $R_2^3(D(a,b))=\\max\\{R_2^3(K_{1,b+1}),a+b+2\\}$ from Question 1.2 fails? Equivalently, under that hypothesis, can\n$$R_2^3(D(a,b))>R_2^3(K_{1,b+1})$$\nhold?",
@@ -36,7 +23,44 @@
           "title": "三色双星的 Ramsey 数能否超过占优的星图下界？",
           "value": "本题检验在大星图的避色 Ramsey 阈值已达到或超过双星阶数时，要求出现两个相邻的中心能否使阈值进一步升高。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "星图阈值等于树阶或 n 等于树阶均被允许。a=1 由原文定理 3.1 保证等式。若 a=b≥1，则引理 2.1 给出的 b+2+⌊b/2⌋ 小于树阶，故该范围没有符合支配条件的参数。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=3",
+        "correspondence": {
+          "conclusion": "存在满足上述条件的叶数，使 R_2^3(D(a,b)) > R_2^3(K_{1,b+1})。每个避色双星都含同样避色的大中心星图，所以在星图阈值占优时，严格大于是等式失效的唯一方向。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "correspondence": "令 m=a+b+2，S 为星图阈值，D 为双星阈值。Target 的三条染色条件依次等价于 S>m−1、S≤n、D>n。三条推出 m≤S<D。反向取 n=S，利用正面强制性随阶数单调以及坏染色可向下限制，即得三条条件与显式的 m≤n。",
+          "definitions": "原文第 1 页的定义 1.1 取完全图上的三种可用色和普通避色副本，允许某色从未使用。双星由中心边和两组各自附着的叶边组成。大中心的 b 个叶子加另一中心构成 b+1 叶星。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://arxiv.org/pdf/2612.18292v1#page=2",
+          "hypotheses": "存在整数 1 ≤ a ≤ b，且 R_2^3(K_{1,b+1}) ≥ a+b+2。Target 用自然数 a、b 表示这些正整数，并用树阶减一处的一种坏星图染色编码后一个条件。引理 2.1 给出 b ≥ 2a 的必要条件。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "reviewer": "site-review-SgVGELezQiYXr0fC75F_vdE_hnO5HZ3-7RSASK9A3cU",
+          "scope": "第 9.2 题首两句分别问平衡双星的极限和线性超额，末句第一分支问四种及以上的颜色。冻结题面对应末句第二分支。原文定理 1.3 的平衡反例满足星图阈值严格低于树阶，属于另一参数范围。实施件的见证采用正好等于树阶的宿主。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Problems/khamseh-safareh-2026-problem-9-2-linear-excess.md",
+          "source_statement": "Amir Khamseh 和 Mohammad Hassan Safareh 在 arXiv:2612.18292v1 第 8 页第 9.2 题末句第二分支提出此问。三色下，作者问在星图的 Ramsey 阈值至少为双星阶数时，第 2 页问题 1.2 的等式是否会失效。 https://arxiv.org/pdf/2612.18292v1#page=8 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2 https://arxiv.org/pdf/2612.18292v1#page=2"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 Fin、Finset、Sum、Embedding 和自然数次序。阈值等价使用有限 Ramsey 数的存在性、染色限制与扩张。实施件导入固定 Trureturing 的 SixLeafWitness，使用其中的逐色两步性质和有限等势下单射即满射。 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L373",
+        "domains": "a、b 为正整数，宿主阶数 n 为自然数。宿主顶点用 Fin n，三种颜色用 Fin 3，双星顶点用 Bool 与两个有限叶集的不交和。坏星图、所有染色有星图、坏双星的染色量词分别位于各自的子句。",
+        "evidence": {
+          "audit_sha256": "90f60b2dec559eda645d97649c17b01086e9e8bd66c3c01011c2e2414b54ad84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "34a2bf84c39567059ceb82341f4de8117e5c38e20db6790d55f3c57f8855412a"
+        },
+        "nonvacuity": "取 a=4、b=8、n=14。十三顶点有每色度数均为四的循环坏星图染色。十四顶点的任一染色都含避色九叶星，固定的十四顶点见证又能排除避色生成双星。因此星图阈值为十四，双星阈值至少为十五。",
+        "preparer": "site-publication-a7ebd07387ed7af15557fc624d6e4b35ba6e360a",
+        "reviewer": "site-review-SgVGELezQiYXr0fC75F_vdE_hnO5HZ3-7RSASK9A3cU",
+        "source_sha256": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f",
+        "target_digest": "cca183d5d0f4db3911f98b24ed94e4db341bc483cd7f6431cd3b8c2c2ce44dda"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Section Nine, Problem Nine dot Two, second branch of the final sentence, page eight",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed the question, bounded the star threshold in Lemma Two dot One, and proved equality for one leaf at the smaller centre in Theorem Three dot One. Trureturing supplied the fourteen-vertex colouring with the two-step property for each colour that is used to construct a counterexample for this branch.",
+        "revision": "a7ebd07387ed7af15557fc624d6e4b35ba6e360a",
+        "sha256": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f"
+      },
+      "state": "ready",
+      "target_digest": "cca183d5d0f4db3911f98b24ed94e4db341bc483cd7f6431cd3b8c2c2ce44dda"
     }
   }
 }
