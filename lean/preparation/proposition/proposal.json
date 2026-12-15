@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every colouring of the edges of $K_n$ with three available colours",
+      "id": "three-colour-edges",
+      "lean_fragment": "let Coloring (n : ℕ) := { color : Fin n → Fin n → Fin 3 // ∀ x y, color x y = color y x }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The star $K_{1,b+1}$ has one centre and $b+1$ leaves.",
+      "id": "star-leaves",
+      "lean_fragment": "∃ (x : Fin n) (c : Fin 3),\n      b + 1 ≤ (Finset.univ.filter fun y => y ≠ x ∧ coloring.val x y ≠ c).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The double star $D(a,b)$ consists of two adjacent centres, with $a$ leaves attached to the first and $b$ other leaves attached to the second.",
+      "id": "double-star-vertices",
+      "lean_fragment": "let vertices (a b : ℕ) := Bool ⊕ (Fin a ⊕ Fin b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a copy of $G$ whose edges omit at least one colour.",
+      "id": "colour-avoiding-copy",
+      "lean_fragment": "∃ (c : Fin 3) (f : vertices a b ↪ Fin n),\n      coloring.val (f (.inl false)) (f (.inl true)) ≠ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist integers $1\\le a\\le b$",
+      "id": "existential-parameters",
+      "lean_fragment": "∃ a b n : ℕ,\n    1 ≤ a ∧ a ≤ b ∧ a + b + 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $R_2^3(K_{1,b+1})\\ge a+b+2$",
+      "id": "dominant-star-threshold",
+      "lean_fragment": "(∃ coloring : Coloring (a + b + 1), ¬ hasStar b (a + b + 1) coloring)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least $n$ such that every colouring of the edges of $K_n$",
+      "id": "star-forcing-at-n",
+      "lean_fragment": "(∀ coloring : Coloring n, hasStar b n coloring)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R_2^3(D(a,b))>R_2^3(K_{1,b+1})$$",
+      "id": "strict-double-star-gap",
+      "lean_fragment": "(∃ coloring : Coloring n, ¬ hasDoubleStar a b n coloring)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7ebd07387ed7af15557fc624d6e4b35ba6e360a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the question through three finite colouring conditions. The accompanying construction shows that every colouring on fourteen vertices contains a colour-avoiding star with nine leaves. It gives a colouring on thirteen vertices without that star and a colouring on fourteen vertices without a colour-avoiding double star with four and eight leaves.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question, gave the star upper bound used here, and proved equality when the smaller centre has one leaf. Their paper credits Chung, Chung and Liu for the exact three-colour star values. Trureturing supplied the fourteen-vertex colouring used in the construction.",
+      "motivation": "A double star contains the star around its larger centre, so the star threshold and the order of the double star both give lower bounds. The authors ask whether a double star can require more vertices even when the star threshold already reaches the order of the tree.",
+      "statement": "For a finite simple graph $G$, let $R_2^3(G)$ be the least $n$ such that every colouring of the edges of $K_n$ with three available colours contains a copy of $G$ whose edges omit at least one colour.\n\nDo there exist integers $1\\le a\\le b$ with $R_2^3(K_{1,b+1})\\ge a+b+2$ for which the equality $R_2^3(D(a,b))=\\max\\{R_2^3(K_{1,b+1}),a+b+2\\}$ from Question 1.2 fails? Equivalently, under that hypothesis, can\n$$R_2^3(D(a,b))>R_2^3(K_{1,b+1})$$\nhold?",
+      "title": "Can a three-colour double-star Ramsey number exceed the dominant star bound?"
+    },
+    "zh": {
+      "contribution": "Lean 目标用三条有限染色条件表达原问题。随附构造说明十四顶点的每种染色均有避色九叶星，并分别给出十三顶点没有这种星图的染色，以及十四顶点没有避色双星的染色。该双星两侧分别有四个和八个叶子。",
+      "credit": "Amir Khamseh 和 Mohammad Hassan Safareh 提出这一问题，给出这里用到的星图上界，并证明较小中心只有一个叶子时等式成立。论文将三色星图的精确值归于 Chung、Chung 和 Liu。Trureturing 提供了构造所用的十四顶点染色。",
+      "motivation": "双星包含以较大中心为中心的星图，因此星图阈值和双星的顶点数都给出下界。作者问，即使星图阈值已经达到双星的顶点数，强制出现双星是否还需要更多顶点。",
+      "statement": "对有限简单图 $G$，令 $R_2^3(G)$ 为使完全图 $K_n$ 的每一种三色边染色都含有一个遗漏至少一种颜色的 $G$ 副本的最小整数 $n$。\n\n是否存在整数 $1\\le a\\le b$，使得 $R_2^3(K_{1,b+1})\\ge a+b+2$，且问题一点二中的等式 $R_2^3(D(a,b))=\\max\\{R_2^3(K_{1,b+1}),a+b+2\\}$ 失效？等价地，在这个假设下，以下严格不等式是否可能成立？\n$$R_2^3(D(a,b))>R_2^3(K_{1,b+1})$$",
+      "title": "三色双星的 Ramsey 数能否超过占优的星图下界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-003805-8C85-DoubleStarRamseyNumberExceedsDominantStarBound",
+  "review_scope": {
+    "boundary_cases": "星图阈值等于树阶或 n 等于树阶均被允许。a=1 由原文定理 3.1 保证等式。若 a=b≥1，则引理 2.1 给出的 b+2+⌊b/2⌋ 小于树阶，故该范围没有符合支配条件的参数。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=3",
+    "correspondence": {
+      "conclusion": "存在满足上述条件的叶数，使 R_2^3(D(a,b)) > R_2^3(K_{1,b+1})。每个避色双星都含同样避色的大中心星图，所以在星图阈值占优时，严格大于是等式失效的唯一方向。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "correspondence": "令 m=a+b+2，S 为星图阈值，D 为双星阈值。Target 的三条染色条件依次等价于 S>m−1、S≤n、D>n。三条推出 m≤S<D。反向取 n=S，利用正面强制性随阶数单调以及坏染色可向下限制，即得三条条件与显式的 m≤n。",
+      "definitions": "原文第 1 页的定义 1.1 取完全图上的三种可用色和普通避色副本，允许某色从未使用。双星由中心边和两组各自附着的叶边组成。大中心的 b 个叶子加另一中心构成 b+1 叶星。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://arxiv.org/pdf/2612.18292v1#page=2",
+      "hypotheses": "存在整数 1 ≤ a ≤ b，且 R_2^3(K_{1,b+1}) ≥ a+b+2。Target 用自然数 a、b 表示这些正整数，并用树阶减一处的一种坏星图染色编码后一个条件。引理 2.1 给出 b ≥ 2a 的必要条件。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "reviewer": "site-review-SgVGELezQiYXr0fC75F_vdE_hnO5HZ3-7RSASK9A3cU",
+      "scope": "第 9.2 题首两句分别问平衡双星的极限和线性超额，末句第一分支问四种及以上的颜色。冻结题面对应末句第二分支。原文定理 1.3 的平衡反例满足星图阈值严格低于树阶，属于另一参数范围。实施件的见证采用正好等于树阶的宿主。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/Problems/khamseh-safareh-2026-problem-9-2-linear-excess.md",
+      "source_statement": "Amir Khamseh 和 Mohammad Hassan Safareh 在 arXiv:2612.18292v1 第 8 页第 9.2 题末句第二分支提出此问。三色下，作者问在星图的 Ramsey 阈值至少为双星阶数时，第 2 页问题 1.2 的等式是否会失效。 https://arxiv.org/pdf/2612.18292v1#page=8 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2 https://arxiv.org/pdf/2612.18292v1#page=2"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Fin、Finset、Sum、Embedding 和自然数次序。阈值等价使用有限 Ramsey 数的存在性、染色限制与扩张。实施件导入固定 Trureturing 的 SixLeafWitness，使用其中的逐色两步性质和有限等势下单射即满射。 https://github.com/the-omega-institute/trureturing/blob/6d94a047e581fac2102281f0aa115e7f82abe055/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L373",
+    "domains": "a、b 为正整数，宿主阶数 n 为自然数。宿主顶点用 Fin n，三种颜色用 Fin 3，双星顶点用 Bool 与两个有限叶集的不交和。坏星图、所有染色有星图、坏双星的染色量词分别位于各自的子句。",
+    "nonvacuity": "取 a=4、b=8、n=14。十三顶点有每色度数均为四的循环坏星图染色。十四顶点的任一染色都含避色九叶星，固定的十四顶点见证又能排除避色生成双星。因此星图阈值为十四，双星阈值至少为十五。",
+    "preparer": "site-publication-a7ebd07387ed7af15557fc624d6e4b35ba6e360a",
+    "reviewer": "site-review-SgVGELezQiYXr0fC75F_vdE_hnO5HZ3-7RSASK9A3cU",
+    "source_sha256": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f",
+    "target_digest": "cca183d5d0f4db3911f98b24ed94e4db341bc483cd7f6431cd3b8c2c2ce44dda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Section Nine, Problem Nine dot Two, second branch of the final sentence, page eight",
+    "path": "README.md",
+    "prior_credit": "Khamseh and Safareh posed the question, bounded the star threshold in Lemma Two dot One, and proved equality for one leaf at the smaller centre in Theorem Three dot One. Trureturing supplied the fourteen-vertex colouring with the two-step property for each colour that is used to construct a counterexample for this branch.",
+    "revision": "a7ebd07387ed7af15557fc624d6e4b35ba6e360a",
+    "sha256": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f"
+  },
+  "source_digest": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f",
+  "sources": {
+    "README.md": {
+      "sha256": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Coloring (n : ℕ) := { color : Fin n → Fin n → Fin 3 // ∀ x y, color x y = color y x }\n  let hasStar (b n : ℕ) (coloring : Coloring n) : Prop :=\n    ∃ (x : Fin n) (c : Fin 3),\n      b + 1 ≤ (Finset.univ.filter fun y => y ≠ x ∧ coloring.val x y ≠ c).card\n  let vertices (a b : ℕ) := Bool ⊕ (Fin a ⊕ Fin b)\n  let hasDoubleStar (a b n : ℕ) (coloring : Coloring n) : Prop :=\n    ∃ (c : Fin 3) (f : vertices a b ↪ Fin n),\n      coloring.val (f (.inl false)) (f (.inl true)) ≠ c ∧\n      (∀ i : Fin a, coloring.val (f (.inl false)) (f (.inr (.inl i))) ≠ c) ∧\n      (∀ j : Fin b, coloring.val (f (.inl true)) (f (.inr (.inr j))) ≠ c)\n  ∃ a b n : ℕ,\n    1 ≤ a ∧ a ≤ b ∧ a + b + 2 ≤ n ∧\n    (∃ coloring : Coloring (a + b + 1), ¬ hasStar b (a + b + 1) coloring) ∧\n    (∀ coloring : Coloring n, hasStar b n coloring) ∧\n    (∃ coloring : Coloring n, ¬ hasDoubleStar a b n coloring)\n",
+    "state": "preparing",
+    "target_digest": "cca183d5d0f4db3911f98b24ed94e4db341bc483cd7f6431cd3b8c2c2ce44dda"
+  },
+  "target_id": "proposition"
+}
