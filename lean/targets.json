@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-003805-8C85-DoubleStarRamseyNumberExceedsDominantStarBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cca183d5d0f4db3911f98b24ed94e4db341bc483cd7f6431cd3b8c2c2ce44dda",
+      "source": {
+        "revision": "a7ebd07387ed7af15557fc624d6e4b35ba6e360a",
+        "path": "README.md",
+        "sha256": "dd9324315e81e3979324288cd09daea947e19603119ccef833e87c5177fd454f",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Section Nine, Problem Nine dot Two, second branch of the final sentence, page eight",
+        "prior_credit": "Khamseh and Safareh posed the question, bounded the star threshold in Lemma Two dot One, and proved equality for one leaf at the smaller centre in Theorem Three dot One. Trureturing supplied the fourteen-vertex colouring with the two-step property for each colour that is used to construct a counterexample for this branch."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, let $R_2^3(G)$ be the least $n$ such that every colouring of the edges of $K_n$ with three available colours contains a copy of $G$ whose edges omit at least one colour.\n\nDo there exist integers $1\\le a\\le b$ with $R_2^3(K_{1,b+1})\\ge a+b+2$ for which the equality $R_2^3(D(a,b))=\\max\\{R_2^3(K_{1,b+1}),a+b+2\\}$ from Question 1.2 fails? Equivalently, under that hypothesis, can\n$$R_2^3(D(a,b))>R_2^3(K_{1,b+1})$$\nhold?",
+          "title": "Can a three-colour double-star Ramsey number exceed the dominant star bound?",
+          "value": "This asks whether requiring two adjacent centres can raise the colour-omission Ramsey threshold even when the larger star already requires at least as many vertices as the whole double star."
+        },
+        "zh": {
+          "statement": "对有限简单图 $G$，令 $R_2^3(G)$ 为使完全图 $K_n$ 的每一种三色边染色都含有一个遗漏至少一种颜色的 $G$ 副本的最小整数 $n$。\n\n是否存在整数 $1\\le a\\le b$，使得 $R_2^3(K_{1,b+1})\\ge a+b+2$，且问题一点二中的等式 $R_2^3(D(a,b))=\\max\\{R_2^3(K_{1,b+1}),a+b+2\\}$ 失效？等价地，在这个假设下，以下严格不等式是否可能成立？\n$$R_2^3(D(a,b))>R_2^3(K_{1,b+1})$$",
+          "title": "三色双星的 Ramsey 数能否超过占优的星图下界？",
+          "value": "本题检验在大星图的避色 Ramsey 阈值已达到或超过双星阶数时，要求出现两个相邻的中心能否使阈值进一步升高。"
+        }
+      }
+    }
+  }
 }
